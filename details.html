@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Details</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    .details-section {
+        min-height: 100vh;
+        padding: 60px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+    }
+
+    .details-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+    }
+
+    .content {
+        position: relative;
+        z-index: 1;
+        max-width: 750px;
+        background: rgba(0,0,0,0.6);
+        padding: 35px;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 45px;
+    }
+
+    .description {
+        font-size: 18px;
+        margin: 20px 0;
+    }
+
+    .info {
+        font-size: 20px;
+        margin: 10px 0;
+    }
+
+    .price-box {
+        margin-top: 30px;
+        padding: 20px;
+        border-radius: 10px;
+        background: rgba(0, 198, 255, 0.2);
+        border: 1px solid #00c6ff;
+        font-size: 22px;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        border-radius: 20px;
+        border: none;
+        background: #00c6ff;
+        color: white;
+        cursor: pointer;
+    }
+</style>
+
+</head>
+
+<body>
+
+<section class="details-section" id="section">
+
+<div class="content">
+
+    <h1 id="title"></h1>
+
+    <div class="description" id="desc"></div>
+
+    <div class="info"><b>Date:</b> <span id="date"></span></div>
+    <div class="info"><b>Eligibility:</b> <span id="eligibility"></span></div>
+
+    <div class="price-box">
+        💰 Price: ₹<span id="price"></span><br>
+        <button onclick="window.location.href='register.html'">Register Now</button>
+    </div>
+
+    <button onclick="window.location.href='events.html'">Go Back</button>
+
+</div>
+
+</section>
+
+<script>
+let title = localStorage.getItem("title");
+
+document.getElementById("title").innerText = title;
+document.getElementById("price").innerText = localStorage.getItem("price");
+document.getElementById("date").innerText = localStorage.getItem("date");
+document.getElementById("eligibility").innerText = localStorage.getItem("eligibility");
+
+let desc = "";
+let bg = "";
+
+if(title === "Technical Fest"){
+    desc = "The Technical Fest includes coding competitions, hackathons, and robotics challenges where students showcase innovation.";
+    bg = "url('https://images.unsplash.com/photo-1518770660439-4636190af475')";
+}
+else if(title === "Cultural Night"){
+    desc = "Cultural Night celebrates music, dance, and creativity in a vibrant environment.";
+    bg = "url('https://images.unsplash.com/photo-1506157786151-b8491531f063')";
+}
+else if(title === "Workshop"){
+    desc = "Workshops provide hands-on training and practical knowledge guided by experts.";
+    bg = "url('https://images.unsplash.com/photo-1519389950473-47ba0277781c')";
+}
+else if(title === "Guest Lecture"){
+    desc = "Guest Lectures bring industry experts to share insights, experiences, and career guidance.";
+    bg = "url('https://images.unsplash.com/photo-1551836022-d5d88e9218df')";
+}
+else if(title === "Quiz Competition"){
+    desc = "Quiz Competition tests your knowledge, speed, and accuracy across various exciting topics.";
+    bg = "url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b')";
+}
+else if(title === "Sports Meet"){
+    desc = "Sports Meet includes various athletic events that promote fitness, teamwork, and competitive spirit.";
+    bg = "url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211')";
+}
+else if(title === "Game Tournament"){
+    desc = "Game Tournaments bring exciting competitive gaming experiences where players battle to win and showcase their skills.";
+    bg = "url('game.jpg')";
+}
+else if(title === "Art Event"){
+    desc = "Art Events allow students to showcase creativity through painting, sketching, and design.";
+    bg = "url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee')";
+}
+else if(title === "Hackathon"){
+    desc = "Hackathons are intense coding events where participants build innovative solutions within limited time.";
+    bg = "url('https://images.unsplash.com/photo-1517430816045-df4b7de11d1d')";
+}
+else if(title === "Music Concert"){
+    desc = "Music Concert features live performances, energetic crowds, and an unforgettable musical experience.";
+    bg = "url('https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2')";
+}
+else {
+    desc = "Explore exciting events and participate to enhance your experience.";
+    bg = "url('https://images.unsplash.com/photo-1492724441997-5dc865305da7')";
+}
+
+document.getElementById("section").style.backgroundImage = bg;
+document.getElementById("desc").innerText = desc;
+</script>
+
+</body>
+</html>

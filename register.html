@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .form-box {
+        background: rgba(0,0,0,0.6);
+        padding: 30px;
+        border-radius: 12px;
+        width: 320px;
+        text-align: center;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: none;
+    }
+
+    button {
+        padding: 10px;
+        width: 100%;
+        border: none;
+        border-radius: 5px;
+        background: #00c6ff;
+        color: white;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .success-box {
+        display: none;
+    }
+
+    .pay-btn {
+        background: #28a745;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="form-box" id="formBox">
+    <h2>Register</h2>
+
+<form onsubmit="submitForm(event)">
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email" required>
+    <input type="tel" placeholder="Phone Number" required>
+
+    <select id="eventSelect" required>
+        <option value="">Select Event</option>
+        <option>Technical Fest</option>
+        <option>Cultural Night</option>
+        <option>Workshop</option>
+        <option>Guest Lecture</option>
+        <option>Quiz Competition</option>
+        <option>Sports Meet</option>
+        <option>Art Event</option>
+        <option>Hackathon</option>
+        <option>Music Concert</option>
+        <option>Game Tournament</option>
+    </select>
+
+    <button type="submit">Submit</button>
+</form>
+
+</div>
+
+<div class="form-box success-box" id="successBox">
+    <h2> Registration Successful!</h2>
+    <p id="eventText"></p>
+    <button class="pay-btn" onclick="payNow()">Pay Now</button>
+</div>
+
+<script>
+let selectedEvent = localStorage.getItem("title");
+
+if(selectedEvent){
+    document.getElementById("eventSelect").value = selectedEvent;
+}
+
+function submitForm(e){
+    e.preventDefault();
+
+    let eventChosen = document.getElementById("eventSelect").value;
+    document.getElementById("eventText").innerText = "You registered for: " + eventChosen;
+
+    document.getElementById("formBox").style.display = "none";
+    document.getElementById("successBox").style.display = "block";
+}
+
+function payNow(){
+    alert("Redirecting to payment gateway...");
+}
+</script>
+
+</body>
+</html>
